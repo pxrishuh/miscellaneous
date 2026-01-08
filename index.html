@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="index,follow" />
+  <title>EXE Installer Return Codes | Offline Games: Blind Maze (Cypher)</title>
+  <meta name="description" content="Documentation for miscellaneous EXE installer return code values used for Microsoft Store submissions." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --card:rgba(255,255,255,.06);
+      --line:rgba(255,255,255,.14);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.72);
+      --faint:rgba(255,255,255,.55);
+      --accent:#66d9ff;
+      --accent2:#9b8cff;
+      --radius:16px;
+      --shadow:0 20px 70px rgba(0,0,0,.55);
+      --max:980px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1000px 700px at 15% 10%, rgba(102,217,255,0.18), transparent 55%),
+        radial-gradient(900px 600px at 85% 15%, rgba(155,140,255,0.18), transparent 55%),
+        var(--bg);
+      line-height:1.55;
+    }
+    a{color:var(--accent);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .wrap{max-width:var(--max);margin:0 auto;padding:24px 18px 52px}
+    header{
+      border:1px solid var(--line);
+      border-radius:calc(var(--radius) + 6px);
+      box-shadow:var(--shadow);
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      overflow:hidden;
+    }
+    .hero{
+      padding:28px 26px;
+      border-bottom:1px solid var(--line);
+      background:linear-gradient(90deg, rgba(102,217,255,0.10), rgba(155,140,255,0.08), rgba(255,255,255,0.02));
+    }
+    .badge{
+      display:inline-flex;align-items:center;gap:10px;
+      padding:8px 12px;border-radius:999px;
+      border:1px solid var(--line);background:rgba(255,255,255,.06);
+      color:var(--muted);font-size:13px;
+    }
+    .dot{
+      width:10px;height:10px;border-radius:999px;
+      background:linear-gradient(135deg,var(--accent),var(--accent2));
+      box-shadow:0 0 0 3px rgba(102,217,255,0.16);
+    }
+    h1{margin:14px 0 6px;font-size:clamp(24px,3.6vw,36px);line-height:1.15;letter-spacing:-.3px}
+    .sub{margin:0;color:var(--muted);max-width:75ch}
+    .meta{
+      display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:18px;
+      color:var(--faint);font-size:13px;
+    }
+    .pill{
+      display:inline-flex;gap:8px;align-items:center;
+      padding:7px 10px;border-radius:999px;
+      border:1px solid var(--line);background:rgba(0,0,0,0.10);
+    }
+    .pill strong{color:var(--text);font-weight:600}
+    main{padding:10px 26px 26px}
+    h2{margin:26px 0 10px;font-size:18px;letter-spacing:-.1px}
+    p{margin:10px 0;color:var(--muted)}
+    .note{
+      margin:16px 0;padding:14px 16px;border-radius:var(--radius);
+      border:1px solid rgba(102,217,255,.28);
+      background:rgba(102,217,255,.08);
+      color:rgba(255,255,255,.85);font-size:14px;
+    }
+    .warn{
+      border-color:rgba(255,204,102,.35);
+      background:rgba(255,204,102,.08);
+    }
+    .note strong{color:var(--text)}
+    .toc{
+      display:grid;grid-template-columns:1fr;gap:10px;margin-top:18px
+    }
+    @media (min-width:860px){.toc{grid-template-columns:1fr 1fr}}
+    .toc a{
+      display:block;padding:10px 12px;border-radius:12px;
+      border:1px solid var(--line);background:rgba(255,255,255,.04);
+      color:var(--muted)
+    }
+    .toc a:hover{background:rgba(255,255,255,.07);color:var(--text);text-decoration:none}
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      margin:12px 0 8px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      background:rgba(255,255,255,.04);
+    }
+    th, td{
+      padding:12px 12px;
+      border-bottom:1px solid var(--line);
+      vertical-align:top;
+      font-size:14px;
+    }
+    th{
+      text-align:left;
+      background:rgba(255,255,255,.06);
+      color:rgba(255,255,255,.88);
+      font-weight:650;
+    }
+    tr:last-child td{border-bottom:none}
+    code, .mono{
+      font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+      font-size:.95em;
+    }
+    footer{
+      margin-top:18px;
+      color:var(--faint);
+      font-size:13px;
+      border-top:1px solid var(--line);
+      padding-top:16px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header role="banner">
+      <div class="hero">
+        <span class="badge"><span class="dot" aria-hidden="true"></span> Documentation URL (Return Codes)</span>
+        <h1>Miscellaneous EXE Return Code Values</h1>
+        <p class="sub">
+          This page documents return code values that may be produced by the <strong>Offline Games: Blind Maze</strong>
+          Windows installer or executable when deployed as a Win32 (EXE) submission. This documentation is intended
+          for Microsoft Store/Partner Center fields that request a URL for EXE return codes.
+        </p>
+        <div class="meta" aria-label="Metadata">
+          <span class="pill"><strong>Publisher:</strong> Cypher</span>
+          <span class="pill"><strong>Support:</strong> <a href="mailto:cypherzw@gmail.com" class="mono">cypherzw@gmail.com</a></span>
+          <span class="pill"><strong>Last updated:</strong> <span id="lastUpdated">January 8, 2026</span></span>
+        </div>
+
+        <div class="toc" aria-label="Table of contents">
+          <a href="#overview">1. Overview</a>
+          <a href="#standard-codes">2. Standard Return Codes</a>
+          <a href="#reboot-codes">3. Reboot-Related Codes</a>
+          <a href="#failure-codes">4. Common Failure Codes</a>
+          <a href="#unknown-codes">5. Unknown / Vendor-Specific Codes</a>
+          <a href="#support">6. Support & Reporting</a>
+        </div>
+      </div>
+
+      <main role="main">
+        <section id="overview">
+          <h2>1. Overview</h2>
+          <p>
+            Return codes are integer values returned by an executable process to indicate success, failure, or special outcomes
+            (such as a required reboot). Microsoft Store ingestion workflows and enterprise deployment tools may use these values
+            to determine whether an installation completed successfully.
+          </p>
+          <div class="note">
+            <strong>Important:</strong> Return code meanings depend on the technology that produced the EXE (for example, NSIS, Inno Setup,
+            a custom bootstrapper, or a wrapper around Windows Installer/MSI). The tables below document widely used codes and how they are
+            interpreted in most deployment contexts.
+          </div>
+        </section>
+
+        <section id="standard-codes">
+          <h2>2. Standard Return Codes</h2>
+          <table aria-label="Standard return codes">
+            <thead>
+              <tr>
+                <th style="width:140px;">Return code</th>
+                <th>Meaning</th>
+                <th style="width:220px;">Recommended handling</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>0</code></td>
+                <td>Success. The operation completed as expected.</td>
+                <td>Treat as successful installation/run.</td>
+              </tr>
+              <tr>
+                <td><code>1</code></td>
+                <td>General error. Often used by custom EXEs and some installer frameworks for an unspecified failure.</td>
+                <td>Treat as failure. Review logs and environment.</td>
+              </tr>
+              <tr>
+                <td><code>2</code></td>
+                <td>Misuse of command line arguments or invalid parameters (common convention in many CLI programs).</td>
+                <td>Failure; validate installer parameters and invocation.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note warn">
+            <strong>Note:</strong> If you are uploading a plain Flutter-built <code>.exe</code> (not a dedicated installer),
+            it typically does not implement silent install semantics and may only return general process exit codes.
+          </div>
+        </section>
+
+        <section id="reboot-codes">
+          <h2>3. Reboot-Related Codes</h2>
+          <p>
+            Some installers return specific values to indicate that a reboot is required or has been initiated.
+            These are commonly seen when an EXE acts as a bootstrapper for Windows Installer (MSI) operations.
+          </p>
+
+          <table aria-label="Reboot-related return codes">
+            <thead>
+              <tr>
+                <th style="width:140px;">Return code</th>
+                <th>Meaning</th>
+                <th style="width:220px;">Recommended handling</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>3010</code></td>
+                <td>Success, but a reboot is required to complete the operation.</td>
+                <td>Treat as success with reboot required.</td>
+              </tr>
+              <tr>
+                <td><code>1641</code></td>
+                <td>Success, and a reboot has been initiated or is required immediately (environment-dependent).</td>
+                <td>Treat as success; allow reboot workflow.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section id="failure-codes">
+          <h2>4. Common Failure Codes</h2>
+          <p>
+            The following codes are frequently encountered when an EXE installer wraps or triggers Windows Installer behavior
+            (MSI-like return codes), or when an installer framework adopts similar conventions.
+          </p>
+
+          <table aria-label="Common failure return codes">
+            <thead>
+              <tr>
+                <th style="width:140px;">Return code</th>
+                <th>Meaning</th>
+                <th style="width:220px;">Recommended handling</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>1602</code></td>
+                <td>Installation canceled by the user.</td>
+                <td>Treat as failure/canceled. No retry unless user requested.</td>
+              </tr>
+              <tr>
+                <td><code>1603</code></td>
+                <td>Fatal error during installation (generic failure).</td>
+                <td>Failure; capture logs and investigate prerequisites/permissions.</td>
+              </tr>
+              <tr>
+                <td><code>1618</code></td>
+                <td>Another installation is already in progress.</td>
+                <td>Failure; retry after other install completes.</td>
+              </tr>
+              <tr>
+                <td><code>1622</code></td>
+                <td>Error opening installation log file (or logging subsystem issue).</td>
+                <td>Failure; ensure write permissions and valid paths.</td>
+              </tr>
+              <tr>
+                <td><code>1638</code></td>
+                <td>Another version of the product is already installed (common in MSI contexts).</td>
+                <td>Failure; uninstall/upgrade path may be required.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note">
+            <strong>Logging guidance:</strong> If your EXE is a true installer, ensure it produces a log file or emits diagnostic output.
+            If it is a plain application EXE, failures are typically diagnosed via Windows Event Viewer or application-specific logging (if implemented).
+          </div>
+        </section>
+
+        <section id="unknown-codes">
+          <h2>5. Unknown / Vendor-Specific Codes</h2>
+          <p>
+            Any return code not listed above should be treated as <strong>vendor-specific</strong> or <strong>unknown</strong>.
+            In many installer frameworks, custom codes can indicate granular outcomes (missing dependency, blocked by policy, etc.).
+          </p>
+
+          <table aria-label="Unknown codes handling">
+            <thead>
+              <tr>
+                <th style="width:180px;">Code range / scenario</th>
+                <th>Interpretation</th>
+                <th style="width:260px;">Recommended handling</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Any non-zero code not listed</td>
+                <td>Unclassified failure or framework-specific meaning.</td>
+                <td>Treat as failure; capture logs, device info, and repro steps.</td>
+              </tr>
+              <tr>
+                <td>Negative codes</td>
+                <td>Some custom EXEs use negative values for internal errors.</td>
+                <td>Treat as failure; include full code value in reports.</td>
+              </tr>
+              <tr>
+                <td>Large codes (e.g., &gt; 10000)</td>
+                <td>Often indicates a custom-defined internal error category.</td>
+                <td>Failure; contact support with full details.</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note warn">
+            <strong>Recommendation:</strong> If Microsoft Store ingestion requires explicit “success codes,” use <code>0</code>
+            as the success code, and treat all other codes as failures unless your installer framework explicitly documents additional success values.
+          </div>
+        </section>
+
+        <section id="support">
+          <h2>6. Support & Reporting</h2>
+          <p>
+            If you encounter an installation or launch failure, please include the return code value along with:
+          </p>
+          <ul style="color:var(--muted); margin:10px 0 10px 22px;">
+            <li>Windows version (e.g., Windows 10/11, build number)</li>
+            <li>Device architecture (x64 / ARM64)</li>
+            <li>Where the EXE was obtained (Microsoft Store listing, direct download)</li>
+            <li>Exact steps to reproduce and any screenshots</li>
+          </ul>
+          <p>
+            Contact: <a href="mailto:cypherzw@gmail.com" class="mono">cypherzw@gmail.com</a>
+          </p>
+        </section>
+
+        <footer role="contentinfo">
+          <div>
+            © <span id="year"></span> Cypher. This documentation page may be hosted publicly (HTTPS) and used as the “URL for documentation”
+            requested by Microsoft Store submission forms.
+          </div>
+        </footer>
+      </main>
+    </header>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // If you prefer auto-updating "Last updated", uncomment:
+    // const d = new Date();
+    // const opts = { year: "numeric", month: "long", day: "numeric" };
+    // document.getElementById("lastUpdated").textContent = d.toLocaleDateString(undefined, opts);
+  </script>
+</body>
+</html>
